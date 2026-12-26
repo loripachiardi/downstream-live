@@ -1,0 +1,37 @@
+{
+ "frozen_utc": "2026-12-17 07:27 UTC",
+ "training_data": {
+  "samples": 1253622,
+  "sites": 43895,
+  "first": "2020-10-28",
+  "last": "2026-12-08",
+  "unsafe_share": 0.207
+ },
+ "extra_features_from_step49": [
+  "clim_p95",
+  "clim_mean",
+  "rain_rel_p95",
+  "rain7_rel_mean",
+  "t_beachprog",
+  "t_drain",
+  "t_canal",
+  "t_intermittent",
+  "t_spring"
+ ],
+ "finetune": true,
+ "sha256": {
+  "models/with_history.txt": "00c1dc49227f84af3c8324c255d071a57ec62afa144a742828e3d911af6d7d92",
+  "models/with_history__Hawaii.txt": "7a5e40072a684996dadf04d939fd5218283b3d8cd9b71a13e7cab56d90c9af34",
+  "models/with_history__Pacific.txt": "c6f5b6be64c3916419c343d47e8b9fc032b7f9e5bf6293061f83a96eb158628d",
+  "models/with_history__Puerto_Rico.txt": "3fbd01b44775b37c223ad02c8c588453e95e474bb1e647e3dab6c2e775842dab",
+  "models/untested.txt": "4f7bdf940813806ca7a6c9e5e92c8c1423f12e0460a5f48db93a869f33610d2b",
+  "models/untested__Hawaii.txt": "6a801f656e0f8d2b6f78ef824f3c930f05f4e84dc24d13ee2f6ca748be9113cc",
+  "models/untested__Pacific.txt": "8c027ea9787389d0ca2784fa11ad046028083aa4bc028ef71f9b257f5562ad17",
+  "models/untested__Puerto_Rico.txt": "c93437328efc91db0d55eacb291d32583c9b6e560942504aa801b15ac4d6baca",
+  "features.json": "3e9bb78a07b407b2883a58d3135f71eb3a131a306c9b7375c62da00b45ad0a99",
+  "calibrators.json": "807c7f93f7f07a5001dd6ba7b50c1134b8b7c6920f46ff4e69ba13e96be09487",
+  "site_reference.csv.gz": "7749986101babd5c62282de42796f417c5ecd1ca4a859aee473a32d2121d0583",
+  "sample_history.parquet": "47896a4ecbd753a6fec0c63ebd50b68d5ef54c2cddb30daabdb8cb8387e2b823"
+ },
+ "model_fingerprint": "eb81ea9a632defdf"
+}
