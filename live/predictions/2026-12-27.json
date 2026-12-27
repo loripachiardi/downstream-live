@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-27",
+ "issued_utc": "2026-12-27 18:52",
+ "model_fingerprint": "eb81ea9a632defdf",
+ "sites": 43895,
+ "tested_sites": 43895,
+ "tiers": {
+  "Lower": 26789,
+  "High": 9587,
+  "Elevated": 7519
+ },
+ "sites_with_rain_data": 43895,
+ "sites_with_flow": 27574,
+ "seconds": 371
+}
