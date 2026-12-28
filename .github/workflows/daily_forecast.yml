@@ -17,20 +17,36 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
+      - name: is there a forecast to make now?
+        id: gate
+        # GitHub can start a run hours late. After midnight UTC it is a new day whose radar rain is not out until about 13:00 UTC,
+        # and after 23:30 UTC the forecast could be saved on the wrong day. In both cases stop quietly: a later run makes it.
+        run: |
+          now=$(date -u +%H%M); day=$(date -u +%F)
+          if [ -f "live/predictions/$day.csv.gz" ]; then go=no; echo "The forecast for $day is already saved."
+          elif [[ "$now" < "1300" || "$now" > "2330" ]]; then go=no; echo "$now UTC is outside 13:00-23:30: nothing to do now."
+          else go=yes; echo "Making the forecast for $day."; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
+        if: steps.gate.outputs.go == 'yes'
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
+        if: steps.gate.outputs.go == 'yes'
       - uses: actions/cache@v5
+        if: steps.gate.outputs.go == 'yes'
         with:
           path: live_cache
           key: rain-${{ github.run_id }}
           restore-keys: rain-
       - name: check that the frozen model is unchanged
+        if: steps.gate.outputs.go == 'yes'
         run: python check_frozen.py
       - name: forecast (Mondays also download the newest Portal results first)
+        if: steps.gate.outputs.go == 'yes'
         run: |
           if [ "$(date -u +%u)" = "1" ]; then python 51_predict_daily.py --refresh-wqp; else python 51_predict_daily.py; fi
       - name: commit the forecast
+        if: steps.gate.outputs.go == 'yes'
         run: |
           git config user.name "downstream-bot"
           git config user.email "downstream-bot@users.noreply.github.com"
