@@ -2,10 +2,9 @@
 name: daily forecast
 on:
   schedule:
-    - cron: "17 14 * * *"     # 14:17 UTC, after the 12:00 UTC radar rain file is out (about 13:00 UTC)
-    - cron: "41 15 * * *"     # later tries the same day, in case GitHub skips one; they do nothing once the forecast is saved
-    - cron: "47 17 * * *"
-    - cron: "23 20 * * *"
+    # Every hour from 09:23 to 20:23 UTC, because GitHub often starts these hours late or skips them.
+    # The first run between 13:00 and 23:30 UTC makes the day's forecast; the others stop within seconds.
+    - cron: "23 9-20 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
